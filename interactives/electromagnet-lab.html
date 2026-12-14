@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electromagnet Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a grade 8 lab bench
+   IDEA a school physics bench: current source, a coil on a bar, a pile of filings, a scale readout
+   PICTURE the live apparatus drawn large; field lines and the lifted clump change with every control
+   COLOUR white bench, dark ink, copper wire, field blue, magnet red as the sharp accent
+   TYPE Barlow Condensed (equipment labels) + Atkinson Hyperlegible (text)
+   LAYOUT laptop: scene left 3/5, readout + controls right, trial log below; phone: title, tabs, scene, readout, controls, log */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#17181c,#eceef2);--mute:light-dark(#555a66,#a8adb8);--line:light-dark(#d7dae0,#2e323b);--panel:light-dark(#f3f4f6,#181b21);--copper:light-dark(#b45f1c,#e48c45);--field:light-dark(#2350c4,#86a8ff);--red:light-dark(#cf2a2c,#ff6b64);--steel:light-dark(#4a4f59,#9097a3);--ok:light-dark(#11734a,#4fd38e);--cold:light-dark(#d9e6ff,#162544);--hot:light-dark(#ffe0cc,#40210f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(34px,5vw,50px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
+nav button{font:700 19px/1 "Barlow Condensed",sans-serif;padding:12px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab{display:grid;gap:22px}
+@media(min-width:820px){.lab{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.fig{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font:15px "Atkinson Hyperlegible",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel{background:var(--panel);border-radius:14px;padding:18px}
+.read{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font:700 clamp(46px,6vw,64px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.unit{font-size:18px;color:var(--mute)}
+.lbl{font-weight:700;margin:0}
+.meter{height:12px;border-radius:6px;background:var(--line);margin:10px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--field);transition:width .3s}
+.ctl{margin-top:16px}
+.ctl label{display:flex;justify-content:space-between;font-weight:700;gap:10px}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--copper);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{flex:1 1 30%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--copper);background:color-mix(in srgb,var(--copper) 16%,var(--bg))}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav button:focus-visible,.seg button:focus-visible{outline:3px solid var(--field);outline-offset:2px}
+.log{margin-top:22px}
+.log h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);padding:10px 0}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.force{margin-top:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:10px}
+.frow .bar{grid-column:1/-1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.frow .bar i{display:block;height:100%;transition:width .3s}
+.verdict{font-weight:700;margin-top:14px}
+.flow{stroke-dasharray:6 12;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.lift{transition:transform 1.3s ease-in-out}
+.wob{animation:wob .12s 5}
+@keyframes wob{50%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.lift{transition:none}.wob{animation:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+[hidden]{display:none!important}
+/* header + full screen button */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.fs{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.fs:hover{background:var(--panel)}
+.fs:focus-visible{outline:3px solid var(--field);outline-offset:2px}
+.fs svg{width:20px;height:20px;flex:none}
+.fs .i-exit{display:none}
+.is-full .fs .i-go{display:none}.is-full .fs .i-exit{display:block}
+/* phones */
+@media(max-width:600px){
+ .band{padding-block:16px}
+ .sub{font-size:15px}
+ nav{gap:6px;margin:14px 0 12px}
+ nav button{flex:1 1 auto;font-size:17px;padding:10px 12px}
+ .lab{gap:14px}
+ .panel{padding:14px}
+ .big{font-size:44px}
+ .ctl{margin-top:12px}
+ .acts .btn{flex:1 1 auto}
+ .fig svg text{font-size:21px}
+ .fs .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .fs{padding:0 11px}
+ .log h2{font-size:22px}
+}
+@media(min-width:601px) and (max-width:819px){.acts .btn{flex:1 1 auto}}
+/* phones turned sideways: keep the scene and controls on one screen */
+@media(orientation:landscape) and (max-height:520px){
+ .band{padding-block:10px}
+ .sub{display:none}
+ h1{font-size:30px}
+ nav{margin:8px 0 10px}
+ .lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .fig svg{max-height:calc(100dvh - 110px)}
+ .panel{max-height:calc(100dvh - 110px);overflow-y:auto}
+}
+/* full screen: use the whole display, fit the scene to its height */
+.is-full body,body.is-full{overflow-y:auto}
+.is-full .wrap{max-width:none}
+.is-full .band{padding-block:14px;min-height:100dvh}
+.is-full .sub,.is-full .note{display:none}
+.is-full h1{font-size:clamp(28px,3.4vw,42px)}
+.is-full nav{margin:10px 0 12px}
+@media(min-width:820px){
+ .is-full .lab{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}
+ .is-full .fig svg{max-height:calc(100dvh - 150px)}
+ .is-full .panel{max-height:calc(100dvh - 150px);overflow-y:auto}
+}
+.home{display:inline-flex;align-items:center;min-height:40px;margin:-6px 0 6px;font-weight:700;color:var(--mute);text-decoration:none}.home:hover{color:var(--ink);text-decoration:underline}.home:focus-visible{outline:3px solid var(--field);outline-offset:2px;border-radius:4px}
+.fake-full{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--bg)}
+</style>
+</head>
+<body>
+
+<div class="band" id="app"><div class="wrap">
+<a class="home" href="../">&larr; All interactives</a>
+<div class="top">
+<h1>Electromagnet Lab</h1>
+<button class="fs" id="fs" type="button" aria-pressed="false"><svg class="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="t">Full screen</span></button>
+</div>
+<p class="sub">Change one thing at a time. Watch what happens to the magnetic force, then record a trial.</p>
+<nav role="tablist">
+<button role="tab" id="t-em" aria-selected="true" data-p="em">Electromagnet</button>
+<button role="tab" id="t-temp" aria-selected="false" data-p="temp">Hot and cold magnet</button>
+<button role="tab" id="t-crane" aria-selected="false" data-p="crane">Crane challenge</button>
+</nav>
+
+<section id="p-em">
+<div class="lab">
+<div class="fig"><svg id="s1" viewBox="0 0 600 400" role="img" aria-label="Electromagnet lifting iron filings"></svg></div>
+<div class="panel">
+<p class="lbl">Mass of iron filings lifted</p>
+<div class="read"><span class="big" id="m1">26.5</span><span class="unit">grams</span></div>
+<div class="meter"><i id="bar1"></i></div>
+<div class="ctl"><label for="cur">Current through the coil <output id="o-cur">5 A</output></label><input type="range" id="cur" min="0" max="5" step="0.5" value="5"></div>
+<div class="ctl"><label for="turns">Turns of wire <output id="o-turns">50</output></label><input type="range" id="turns" min="0" max="60" step="10" value="50"></div>
+<div class="ctl"><span class="lbl">Metal bar inside the coil</span><div class="seg" id="core"><button aria-pressed="true" data-c="iron">Iron</button><button aria-pressed="false" data-c="nickel">Nickel</button><button aria-pressed="false" data-c="copper">Copper</button></div></div>
+<div class="ctl"><label for="gap">Distance to the filings <output id="o-gap">1 cm</output></label><input type="range" id="gap" min="0.5" max="4" step="0.5" value="1"></div>
+<div class="acts"><button class="btn main" id="rec1">Record this trial</button><button class="btn" id="undo1">Undo last</button><button class="btn" id="clr1">Clear</button></div>
+</div>
+</div>
+<div class="log"><h2>Trial log</h2><div class="scroll"><table><thead><tr><th>Trial</th><th>Current (A)</th><th>Turns</th><th>Metal bar</th><th>Distance (cm)</th><th>Mass lifted (g)</th></tr></thead><tbody id="log1"></tbody></table></div><p class="empty" id="e1">No trials yet. Set the controls, then press Record this trial.</p></div>
+</section>
+
+<section id="p-temp" hidden>
+<div class="lab">
+<div class="fig"><svg id="s2" viewBox="0 0 600 420" role="img" aria-label="Neodymium magnet holding steel washers at a set temperature"></svg></div>
+<div class="panel">
+<p class="lbl">Steel washers held by the neodymium magnet</p>
+<div class="read"><span class="big" id="m2">30</span><span class="unit">washers</span></div>
+<div class="ctl"><label for="temp">Temperature of the magnet <output id="o-temp">15 °C</output></label><input type="range" id="temp" min="-25" max="100" step="5" value="15"></div>
+<div class="acts"><button class="btn main" id="rec2">Record this trial</button><button class="btn" id="undo2">Undo last</button><button class="btn" id="clr2">Clear</button></div>
+<svg id="g2" viewBox="0 0 420 240" style="width:100%;height:auto;margin-top:16px" role="img" aria-label="Graph of recorded trials"></svg>
+</div>
+</div>
+<div class="log"><h2>Trial log</h2><div class="scroll"><table><thead><tr><th>Trial</th><th>Temperature (°C)</th><th>Washers held</th></tr></thead><tbody id="log2"></tbody></table></div><p class="empty" id="e2">No trials yet.</p></div>
+</section>
+
+<section id="p-crane" hidden>
+<div class="lab">
+<div class="fig"><svg id="s3" viewBox="0 0 600 400" role="img" aria-label="Electromagnetic crane above an object"></svg></div>
+<div class="panel">
+<p class="lbl">Object under the crane</p>
+<div class="seg" id="obj"></div>
+<div class="ctl"><label for="pow">Current to the crane magnet <output id="o-pow">100%</output></label><input type="range" id="pow" min="0" max="100" step="5" value="100"></div>
+<div class="force">
+<div class="frow"><span>Magnetic force (up)</span><output id="fm">40.0 kN</output><div class="bar"><i id="bm" style="background:var(--field)"></i></div></div>
+<div class="frow"><span>Gravitational force (down)</span><output id="fg">11.8 kN</output><div class="bar"><i id="bg" style="background:var(--red)"></i></div></div>
+</div>
+<div class="acts"><button class="btn main" id="go">Switch on and lift</button><button class="btn" id="drop">Switch off</button></div>
+<p class="verdict" id="ver" aria-live="polite">Press Switch on and lift to test it.</p>
+</div>
+</div>
+</section>
+
+<p class="note">This is a model. Its numbers are simplified so the patterns are easy to see. Lift height in the crane challenge is 6 m; Earth's gravity is 9.8 N per kg.</p>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CORE={iron:{k:1,fill:'#3b4049',name:'Iron'},nickel:{k:.55,fill:'#b4b8be',name:'Nickel'},copper:{k:.08,fill:'#c8702f',name:'Copper'}};
+const st={I:5,N:50,core:'iron',gap:1};
+const fgap=g=>Math.exp(-0.6*(g-1));
+const raw1=()=>0.106*st.I*st.N*CORE[st.core].k*fgap(st.gap);
+const mass1=()=>Math.round(raw1()*2)/2;
+const MAX1=0.106*5*60*1*fgap(.5);
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+function draw1(){
+const m=mass1(),str=Math.min(1,raw1()/MAX1),cx=330,yB=350-st.gap*28-6,yT=yB-190,bw=26,on=st.I>0&&st.N>0;
+let s=`<rect x="0" y="380" width="600" height="20" fill="var(--panel)"/><line x1="0" y1="380" x2="600" y2="380" stroke="var(--line)" stroke-width="2"/>`;
+for(const d of [-1,1])for(let k=1;k<=4;k++){const w=30+k*34,h=20+k*14;s+=`<path d="M${cx} ${yT} C${cx+d*w} ${yT-h} ${cx+d*w} ${yB+h} ${cx} ${yB}" fill="none" stroke="var(--field)" stroke-width="${(1+str*2.2).toFixed(1)}" opacity="${(str*.9*(1.15-k*.18)).toFixed(2)}"/>`}
+s+=`<path d="M${cx-95} 380 Q${cx-45} 342 ${cx} 346 Q${cx+45} 342 ${cx+95} 380Z" fill="var(--steel)"/>`;
+const a=(-120+st.I/5*240)*Math.PI/180;
+s+=`<rect x="40" y="270" width="130" height="110" rx="8" fill="var(--panel)" stroke="var(--steel)" stroke-width="2"/><circle cx="105" cy="332" r="27" fill="var(--bg)" stroke="var(--steel)" stroke-width="2"/><line x1="105" y1="332" x2="${(105+22*Math.sin(a)).toFixed(1)}" y2="${(332-22*Math.cos(a)).toFixed(1)}" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><rect x="64" y="256" width="14" height="14" fill="var(--red)"/><rect x="132" y="256" width="14" height="14" fill="var(--ink)"/>`;
+const w1=`M71 256 C71 170 ${cx-80} ${yT+10} ${cx-bw/2-6} ${yT+22}`,w2=`M139 256 C139 220 ${cx-70} ${yB-10} ${cx-bw/2-6} ${yB-22}`;
+const dur=(2.6/Math.max(st.I,.5)).toFixed(2);
+for(const p of [w1,w2]){s+=`<path d="${p}" fill="none" stroke="var(--copper)" stroke-width="4"/>`;if(on)s+=`<path class="flow" style="animation-duration:${dur}s" d="${p}" fill="none" stroke="var(--bg)" stroke-width="2"/>`}
+s+=`<rect x="${cx-bw/2}" y="${yT}" width="${bw}" height="190" rx="3" fill="${CORE[st.core].fill}" stroke="var(--steel)"/>`;
+const c=Math.round(st.N/2.5);
+for(let i=0;i<c;i++){const y=yT+20+(i+.5)*150/c;s+=`<ellipse cx="${cx}" cy="${y.toFixed(1)}" rx="${bw/2+6}" ry="3.2" fill="none" stroke="var(--copper)" stroke-width="2.6"/>`}
+seed=7;const n=Math.min(170,Math.round(m*3.2)),dep=Math.min(6+Math.sqrt(m)*6,344-yB),sp=bw/2+Math.sqrt(m)*2.2;
+for(let i=0;i<n;i++){const u=rnd(),v=Math.pow(rnd(),1.4),y=yB+2+dep*v,x=cx+(u*2-1)*sp*(1-.6*v);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="var(--steel)"/>`}
+const gx=cx+92;s+=`<line x1="${gx}" y1="${yB}" x2="${gx}" y2="346" stroke="var(--ink)" stroke-width="1.5"/><line x1="${gx-6}" y1="${yB}" x2="${gx+6}" y2="${yB}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${gx-6}" y1="346" x2="${gx+6}" y2="346" stroke="var(--ink)" stroke-width="1.5"/><text x="${gx+10}" y="${(yB+346)/2+5}">${st.gap} cm</text>`;
+s+=`<text x="44" y="262" text-anchor="start" dy="-12">Current source</text><text x="${cx+bw/2+12}" y="${yT+14}">${CORE[st.core].name} bar</text><text x="${cx+bw/2+12}" y="${yT+60}">Coil, ${st.N} turns</text><text x="${cx+104}" y="374">Iron filings</text>`;
+$('s1').innerHTML=s;
+$('m1').textContent=m.toFixed(1);$('bar1').style.width=(str*100).toFixed(0)+'%';
+$('o-cur').textContent=st.I+' A';$('o-turns').textContent=st.N;$('o-gap').textContent=st.gap+' cm';
+}
+const log1=[];
+function render1(){$('log1').innerHTML=log1.map((r,i)=>`<tr><td>${i+1}</td><td>${r.I}</td><td>${r.N}</td><td>${CORE[r.core].name}</td><td>${r.gap}</td><td>${r.m.toFixed(1)}</td></tr>`).join('');$('e1').hidden=log1.length>0}
+$('cur').oninput=e=>{st.I=+e.target.value;draw1()};
+$('turns').oninput=e=>{st.N=+e.target.value;draw1()};
+$('gap').oninput=e=>{st.gap=+e.target.value;draw1()};
+$('core').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.core=b.dataset.c;for(const x of $('core').children)x.setAttribute('aria-pressed',x===b);draw1()};
+$('rec1').onclick=()=>{log1.push({...st,m:mass1()});render1()};
+$('undo1').onclick=()=>{log1.pop();render1()};
+$('clr1').onclick=()=>{log1.length=0;render1()};
+
+const TP=[[-25,37],[-12,35],[13,30],[38,26],[63,16],[88,10],[100,8]];
+const wash=T=>{for(let i=1;i<TP.length;i++){const[a,b]=TP[i-1],[c,d]=TP[i];if(T<=c)return Math.round(b+(d-b)*(T-a)/(c-a))}return 8};
+let T=15;const log2=[];
+function draw2(){
+const n=wash(T),f=(T+25)/125;
+let s=`<rect width="600" height="420" fill="var(--cold)" opacity="${Math.max(0,(20-T)/45).toFixed(2)}"/><rect width="600" height="420" fill="var(--hot)" opacity="${Math.max(0,(T-20)/80).toFixed(2)}"/>`;
+s+=`<rect x="60" y="392" width="190" height="12" rx="3" fill="var(--steel)"/><rect x="100" y="50" width="9" height="344" fill="var(--steel)"/><rect x="100" y="62" width="200" height="9" fill="var(--steel)"/><rect x="276" y="56" width="48" height="22" rx="3" fill="var(--ink)"/>`;
+s+=`<rect x="278" y="78" width="44" height="22" rx="4" fill="#c9cdd3" stroke="var(--steel)"/><text x="300" y="95" text-anchor="middle" style="fill:#17181c;stroke:none;font-weight:700">N</text>`;
+for(let i=0;i<n;i++){s+=`<ellipse cx="300" cy="${106+i*6.6}" rx="19" ry="3.6" fill="none" stroke="var(--steel)" stroke-width="3"/>`}
+const tx=480,top=70,bot=330,lvl=bot-f*(bot-top),col=T<20?'var(--field)':'var(--red)';
+s+=`<rect x="${tx-9}" y="${top-8}" width="18" height="${bot-top+20}" rx="9" fill="var(--bg)" stroke="var(--steel)" stroke-width="2"/><rect x="${tx-4}" y="${lvl.toFixed(1)}" width="8" height="${(bot-lvl+14).toFixed(1)}" fill="${col}"/><circle cx="${tx}" cy="${bot+22}" r="17" fill="${col}" stroke="var(--steel)" stroke-width="2"/>`;
+for(let t=-25;t<=100;t+=25){const y=bot-(t+25)/125*(bot-top);s+=`<line x1="${tx+11}" y1="${y}" x2="${tx+20}" y2="${y}" stroke="var(--steel)" stroke-width="2"/><text x="${tx+26}" y="${y+5}">${t}°</text>`}
+s+=`<text x="330" y="96">Neodymium magnet</text><text x="330" y="${Math.min(380,110+n*6.6)}">Steel washers</text>`;
+$('s2').innerHTML=s;$('m2').textContent=n;$('o-temp').textContent=T+' °C';
+}
+function graph2(){
+const L=46,R=404,Tp=14,B=200,X=t=>L+(t+25)/125*(R-L),Y=w=>B-w/40*(B-Tp);
+let s=`<style>text{font:13px "Atkinson Hyperlegible",sans-serif;fill:var(--mute)}</style>`;
+for(let w=0;w<=40;w+=10)s+=`<line x1="${L}" x2="${R}" y1="${Y(w)}" y2="${Y(w)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(w)+4}" text-anchor="end">${w}</text>`;
+for(let t=-25;t<=100;t+=25)s+=`<text x="${X(t)}" y="${B+18}" text-anchor="middle">${t}</text>`;
+s+=`<text x="${(L+R)/2}" y="236" text-anchor="middle">Temperature (°C)</text><text x="12" y="${(Tp+B)/2}" transform="rotate(-90 12 ${(Tp+B)/2})" text-anchor="middle">Washers</text>`;
+s+=log2.map(r=>`<circle cx="${X(r.T)}" cy="${Y(r.n)}" r="5" fill="var(--red)"/>`).join('');
+if(!log2.length)s+=`<text x="${(L+R)/2}" y="${(Tp+B)/2}" text-anchor="middle">Recorded trials appear here</text>`;
+$('g2').innerHTML=s;
+}
+function render2(){$('log2').innerHTML=log2.map((r,i)=>`<tr><td>${i+1}</td><td>${r.T}</td><td>${r.n}</td></tr>`).join('');$('e2').hidden=log2.length>0;graph2()}
+$('temp').oninput=e=>{T=+e.target.value;draw2()};
+$('rec2').onclick=()=>{log2.push({T,n:wash(T)});render2()};
+$('undo2').onclick=()=>{log2.pop();render2()};
+$('clr2').onclick=()=>{log2.length=0;render2()};
+
+const OBJ=[{id:'cart',name:'Shopping cart',kg:40,fe:1,h:52,w:74},{id:'car',name:'Car',kg:1200,fe:1,h:62,w:150},{id:'pickup',name:'Pickup truck',kg:2400,fe:1,h:74,w:180},{id:'bus',name:'School bus',kg:12000,fe:1,h:112,w:270},{id:'crate',name:'Plastic crate',kg:60,fe:0,h:46,w:74}];
+const FMAX=40,G=9.8,HT=6;let ob=OBJ[1],pw=100,up=false;
+const fm=()=>ob.fe?FMAX*pw/100:0,fg=()=>ob.kg*G/1000;
+function shape(o,x,y){const l=x-o.w/2,r=x+o.w/2,t=y-o.h;
+if(o.id==='car')return `<path d="M${l} ${y-14} L${l} ${t+30} Q${l+8} ${t+24} ${l+34} ${t+22} L${l+52} ${t} L${r-46} ${t} L${r-24} ${t+22} Q${r} ${t+24} ${r} ${t+34} L${r} ${y-14}Z" fill="#4f79c9" stroke="var(--ink)" stroke-width="2"/><rect x="${l+58}" y="${t+5}" width="34" height="16" fill="var(--bg)"/><circle cx="${l+32}" cy="${y-12}" r="12" fill="var(--ink)"/><circle cx="${r-32}" cy="${y-12}" r="12" fill="var(--ink)"/>`;
+if(o.id==='pickup')return `<path d="M${l} ${y-16} L${l} ${t+34} L${r-78} ${t+34} L${r-66} ${t} L${r-12} ${t} L${r} ${t+34} L${r} ${y-16}Z" fill="#7a8a46" stroke="var(--ink)" stroke-width="2"/><rect x="${r-60}" y="${t+6}" width="40" height="22" fill="var(--bg)"/><circle cx="${l+38}" cy="${y-14}" r="14" fill="var(--ink)"/><circle cx="${r-38}" cy="${y-14}" r="14" fill="var(--ink)"/>`;
+if(o.id==='bus'){let w='';for(let i=0;i<6;i++)w+=`<rect x="${l+18+i*40}" y="${t+16}" width="30" height="26" fill="var(--bg)"/>`;return `<rect x="${l}" y="${t}" width="${o.w}" height="${o.h-16}" rx="12" fill="#f2b705" stroke="var(--ink)" stroke-width="2"/>${w}<circle cx="${l+50}" cy="${y-16}" r="16" fill="var(--ink)"/><circle cx="${r-50}" cy="${y-16}" r="16" fill="var(--ink)"/>`}
+if(o.id==='cart')return `<path d="M${l} ${t} L${r} ${t} L${r-10} ${y-16} L${l+10} ${y-16}Z" fill="none" stroke="var(--steel)" stroke-width="4"/><path d="M${l+18} ${t} V${y-16} M${x} ${t} V${y-16} M${r-18} ${t} V${y-16}" stroke="var(--steel)" stroke-width="2"/><circle cx="${l+16}" cy="${y-7}" r="7" fill="var(--ink)"/><circle cx="${r-16}" cy="${y-7}" r="7" fill="var(--ink)"/>`;
+return `<rect x="${l}" y="${t}" width="${o.w}" height="${o.h}" rx="6" fill="#2fa36b" stroke="var(--ink)" stroke-width="2"/><path d="M${l+12} ${t+12} H${r-12} M${l+12} ${t+24} H${r-12}" stroke="var(--bg)" stroke-width="3"/>`}
+function draw3(){
+const gy=370,cx=380,pt=gy-ob.h-14;
+let s=`<rect x="0" y="${gy}" width="600" height="30" fill="var(--panel)"/><line x1="0" y1="${gy}" x2="600" y2="${gy}" stroke="var(--line)" stroke-width="2"/>`;
+s+=`<defs><clipPath id="cc"><rect x="0" y="46" width="600" height="400"/></clipPath></defs>`;
+s+=`<rect x="40" y="${gy-10}" width="110" height="10" fill="var(--steel)"/><rect x="70" y="120" width="40" height="${gy-130}" fill="var(--steel)"/><rect x="48" y="110" width="84" height="40" rx="4" fill="var(--steel)"/><rect x="58" y="118" width="24" height="18" fill="var(--bg)"/><path d="M110 122 L${cx} 40" stroke="var(--steel)" stroke-width="12" stroke-linecap="round"/><path d="M118 140 L${cx} 46" stroke="var(--steel)" stroke-width="4"/><circle cx="${cx}" cy="42" r="8" fill="var(--ink)"/>`;
+const on=pw>0&&ob.fe;
+s+=`<g clip-path="url(#cc)"><g id="mv" class="lift" style="transform:translateY(${up?-120:0}px)"><g id="pl"><line x1="${cx}" y1="-400" x2="${cx}" y2="${pt}" stroke="var(--ink)" stroke-width="2"/><rect x="${cx-44}" y="${pt}" width="88" height="14" rx="3" fill="var(--ink)"/>${on&&pw?`<path d="M${cx-52} ${pt+2} q-8 6 0 12 M${cx+52} ${pt+2} q8 6 0 12" stroke="var(--field)" stroke-width="2.5" fill="none"/>`:''}</g>${shape(ob,cx,gy)}<text x="${cx+56}" y="${pt-4}">Electromagnet</text></g></g>`;
+s+=`<text x="118" y="200">Crane</text>`;
+$('s3').innerHTML=s;
+const a=fm(),b=fg(),mx=Math.max(a,b,1);
+$('fm').textContent=a.toFixed(1)+' kN';$('fg').textContent=b.toFixed(1)+' kN';
+$('bm').style.width=(a/mx*100)+'%';$('bg').style.width=(b/mx*100)+'%';$('o-pow').textContent=pw+'%';
+}
+$('obj').innerHTML=OBJ.map(o=>`<button aria-pressed="${o===ob}" data-o="${o.id}">${o.name}</button>`).join('');
+$('obj').onclick=e=>{const b=e.target.closest('button');if(!b)return;ob=OBJ.find(o=>o.id===b.dataset.o);up=false;for(const x of $('obj').children)x.setAttribute('aria-pressed',x===b);$('ver').textContent='Press Switch on and lift to test it.';draw3()};
+$('pow').oninput=e=>{pw=+e.target.value;if(up&&fm()<=fg()){up=false;$('ver').textContent='The current dropped too low. The object fell.'}draw3()};
+$('go').onclick=()=>{const a=fm(),b=fg();
+if(a>b){up=true;draw3();const kj=ob.kg*G*HT/1000;$('ver').textContent=`Lifted! ${a.toFixed(1)} kN up is more than ${b.toFixed(1)} kN down. Raising it ${HT} m increased the gravitational potential energy of the Earth–${ob.name.toLowerCase()} system by ${kj.toFixed(1)} kJ.`}
+else{up=false;draw3();const p=$('pl');p.classList.add('wob');$('ver').textContent=ob.fe?`Not lifted. ${a.toFixed(1)} kN up is not more than ${b.toFixed(1)} kN down.`:'Not lifted. Plastic is not attracted by a magnet, so there is no magnetic force on it.'}};
+$('drop').onclick=()=>{up=false;draw3();$('ver').textContent='Switched off. With no current, there is no magnetic force.'};
+
+const tabs=[...document.querySelectorAll('nav button')];
+function show(p){if(!['em','temp','crane'].includes(p))p='em';for(const t of tabs){const on=t.dataset.p===p;t.setAttribute('aria-selected',on);$('p-'+t.dataset.p).hidden=!on}}
+for(const t of tabs)t.onclick=()=>{location.hash=t.dataset.p;show(t.dataset.p)};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+draw1();render1();draw2();render2();draw3();show(location.hash.slice(1));
+
+/* full screen: real full screen where the browser allows it; otherwise (iPhone, embedded frames) fill the window */
+const root=document.documentElement,fsb=$('fs'),fst=fsb.querySelector('.t');
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+let fake=false;
+function sync(){const on=!!fsEl()||fake;root.classList.toggle('is-full',on);$('app').classList.toggle('fake-full',fake);fsb.setAttribute('aria-pressed',on);fst.textContent=on?'Exit full screen':'Full screen';fsb.title=fst.textContent}
+async function enter(){
+ if(canFs){try{await(root.requestFullscreen?root.requestFullscreen():root.webkitRequestFullscreen());return}catch(e){}}
+ fake=true;sync();
+}
+function leave(){if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{fake=false;sync()}}
+fsb.onclick=()=>{(fsEl()||fake)?leave():enter()};
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fake){fake=false;sync()}});
+sync();
+}
+</script>
+
+</body></html>

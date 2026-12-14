@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Science Interactives</title>
+<meta name="description" content="Grade 8 science interactives and simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light;
+ --bg:#ffffff;--ink:#17181c;--mute:#555a66;--line:#d7dae0;--panel:#f3f4f6;--card:#ffffff;--focus:#2350c4;
+ --forces-motion:#c2571a;--astronomy:#4b4fc4;--magnetism:#cf2a2c;--cells:#1d8656;--genetics:#8a3fb8;--reproduction:#c23a78;--ecology:#3f7d24;--evolution:#94640e;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ color-scheme:dark;
+ --bg:#101216;--ink:#eceef2;--mute:#a8adb8;--line:#2e323b;--panel:#181b21;--card:#15181d;--focus:#86a8ff;
+ --forces-motion:#f08a4b;--astronomy:#9ea2ff;--magnetism:#ff6b64;--cells:#4fd38e;--genetics:#cf93f5;--reproduction:#f585b8;--ecology:#8fd16a;--evolution:#e5b04f;
+}}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#101216;--ink:#eceef2;--mute:#a8adb8;--line:#2e323b;--panel:#181b21;--card:#15181d;--focus:#86a8ff;
+ --forces-motion:#f08a4b;--astronomy:#9ea2ff;--magnetism:#ff6b64;--cells:#4fd38e;--genetics:#cf93f5;--reproduction:#f585b8;--ecology:#8fd16a;--evolution:#e5b04f;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-top:clamp(24px,5vw,56px);padding-bottom:8px}
+h1{font:700 clamp(40px,7vw,68px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mute);margin:8px 0 0;font-size:18px}
+
+/* today */
+.today{margin:28px 0 8px}
+.eyebrow{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;text-decoration:none;background:var(--panel);border:2px solid var(--c);border-radius:20px;padding:clamp(18px,3vw,30px);transition:transform .15s,box-shadow .15s}
+.hero:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--c) 60%,transparent)}
+.hero .ico{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:18px;background:var(--c);color:var(--bg);display:grid;place-items:center}
+.hero .ico svg{width:60%;height:60%}
+.hero h2{font:700 clamp(32px,5vw,48px)/1.02 "Barlow Condensed",sans-serif;margin:4px 0 6px}
+.hero p{margin:0;color:var(--mute);max-width:60ch}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:999px;padding:14px 22px;white-space:nowrap}
+.go svg{width:20px;height:20px}
+@media(max-width:640px){.hero{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:start}.hero .ico{width:52px;height:52px;border-radius:13px}.hero p{font-size:16px}.hero .go{grid-column:1/-1;justify-content:center}h1{font-size:44px}}
+
+/* tools */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;margin-top:22px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mute)}
+.search input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 14px 0 44px}
+.search input:focus{outline:none;border-color:var(--focus)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:thin}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.chip .n{color:var(--mute);font-weight:400}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.75}
+.chip[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--bg)}
+
+/* sections + cards */
+main{padding-bottom:56px}
+section.subj{margin-top:34px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.sh .ico{width:40px;height:40px;border-radius:10px;background:var(--c);color:var(--bg);display:grid;place-items:center;flex:none}
+.sh .ico svg{width:24px;height:24px}
+.sh h2{font:700 clamp(28px,4vw,36px)/1 "Barlow Condensed",sans-serif;margin:0}
+.sh .count{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--c) 70%,transparent)}
+.card .band{height:92px;background:color-mix(in srgb,var(--c) 14%,var(--card));display:flex;align-items:center;justify-content:center;color:var(--c);border-bottom:2px solid color-mix(in srgb,var(--c) 30%,var(--card))}
+.card .band svg{width:52px;height:52px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:700 26px/1.05 "Barlow Condensed",sans-serif;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15.5px;flex:1}
+.card .open{font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px;margin-top:6px}
+.card .open svg{width:18px;height:18px}
+.badge{position:absolute;top:10px;right:10px;font:700 13px/1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:999px}
+.badge.t{background:var(--c);color:var(--bg)}
+a:focus-visible,.chip:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.empty{color:var(--mute);text-align:center;padding:48px 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0 28px}
+@media(prefers-reduced-motion:reduce){.card,.hero{transition:none}.card:hover,.hero:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+ <h1>Science Interactives</h1>
+ <p class="sub">8th Grade Science · Tap a card to open it.</p>
+ <div id="today"></div>
+</header>
+
+<div class="tools"><div class="wrap">
+ <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search interactives" aria-label="Search interactives" autocomplete="off"></label>
+ <div class="chips" id="chips" role="group" aria-label="Filter by subject"></div>
+</div></div>
+
+<main class="wrap" id="list"></main>
+
+<footer class="wrap">Each interactive is a simplified model built for class. Ask your teacher if something doesn't load.</footer>
+
+<script src="interactives.js"></script>
+<script>
+(function(){
+const SUBJECTS=[
+ {id:'forces-motion',name:'Forces and Motion',icon:'<rect x="2.5" y="8" width="8" height="8" rx="1.5"/><path d="M13 12h8M17.5 8.5L21 12l-3.5 3.5"/>'},
+ {id:'astronomy',name:'Astronomy',icon:'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/>'},
+ {id:'magnetism',name:'Magnetism',icon:'<path d="M5 3.5v8a7 7 0 0 0 14 0v-8"/><path d="M9 3.5v8a3 3 0 0 0 6 0v-8"/><path d="M5 7.5h4M15 7.5h4"/>'},
+ {id:'cells',name:'Cells',icon:'<ellipse cx="12" cy="12" rx="9.5" ry="8"/><circle cx="13" cy="11" r="3"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="16" r="1"/>'},
+ {id:'genetics',name:'Genetics',icon:'<path d="M7 2.5c0 6 10 7 10 13s-10 3-10 6M17 2.5c0 6-10 7-10 13M17 21.5c0-2-2-3.3-4-4.4"/><path d="M8.5 6h7M8.5 18h7M10 10h4"/>'},
+ {id:'reproduction',name:'Reproduction',icon:'<circle cx="7.5" cy="12" r="5"/><circle cx="16.5" cy="12" r="5"/><circle cx="7.5" cy="12" r="1.5"/><circle cx="16.5" cy="12" r="1.5"/>'},
+ {id:'ecology',name:'Ecology and Environment',icon:'<path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19c3-4 6-7 10-10"/>'},
+ {id:'evolution',name:'Evolution',icon:'<path d="M12 21v-7M12 14l-6-5V4M12 14l6-5V6M6 9l-3-3M18 9l3-2"/><circle cx="6" cy="3.5" r="1.3"/><circle cx="18" cy="5.5" r="1.3"/><circle cx="3" cy="5.5" r="1.3"/><circle cx="21" cy="6.5" r="1.3"/>'}
+];
+const S=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
+const other={id:'other',name:'Other',icon:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>'};
+const svg=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const arrow=svg('<path d="M5 12h14M13 6l6 6-6 6"/>',2.4);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=(typeof INTERACTIVES!=='undefined'?INTERACTIVES:[]).filter(x=>x&&x.title&&x.file);
+const today=typeof TODAY!=='undefined'?TODAY:'';
+const subjOf=x=>S[x.subject]||other;
+const isNew=x=>{const d=Date.parse(x.added);return d&&(Date.now()-d)<10*864e5};
+
+// Today
+const t=list.find(x=>x.id===today);
+if(t){const s=subjOf(t);
+ document.getElementById('today').innerHTML=`<div class="today" style="--c:var(--${s.id})"><p class="eyebrow"><span class="dot"></span>Today in class</p>
+ <a class="hero" href="${esc(t.file)}"><span class="ico">${svg(s.icon,1.8)}</span><span><span class="eyebrow" style="margin:0">${esc(s.name)}</span><h2>${esc(t.title)}</h2><p>${esc(t.description)}</p></span><span class="go">Open ${arrow}</span></a></div>`}
+
+// Filters
+const used=[...SUBJECTS,other].filter(s=>list.some(x=>subjOf(x)===s));
+let cur='all',q='';
+try{const h=decodeURIComponent(location.hash.slice(1));if(used.some(s=>s.id===h))cur=h}catch(e){}
+const chips=document.getElementById('chips');
+function drawChips(){
+ chips.innerHTML=`<button class="chip" data-s="all" aria-pressed="${cur==='all'}">All <span class="n">${list.length}</span></button>`+
+ used.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="${cur===s.id}" style="--c:var(--${s.id})"><span class="dot"></span>${esc(s.name)} <span class="n">${list.filter(x=>subjOf(x)===s).length}</span></button>`).join('');
+}
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.s;history.replaceState(null,'',cur==='all'?location.pathname:'#'+cur);drawChips();draw()};
+document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+
+function card(x){const s=subjOf(x);
+ const badge=x.id===today?'<span class="badge t">Today</span>':isNew(x)?'<span class="badge">New</span>':'';
+ return `<a class="card" href="${esc(x.file)}" style="--c:var(--${s.id})">${badge}<span class="band">${svg(s.icon,1.6)}</span><span class="body"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="open">Open ${arrow}</span></span></a>`}
+function draw(){
+ const match=x=>!q||(x.title+' '+(x.description||'')+' '+subjOf(x).name).toLowerCase().includes(q);
+ const out=used.filter(s=>cur==='all'||cur===s.id).map(s=>{
+  const items=list.filter(x=>subjOf(x)===s&&match(x)).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+  if(!items.length)return '';
+  return `<section class="subj" style="--c:var(--${s.id})"><div class="sh"><span class="ico">${svg(s.icon,2)}</span><h2>${esc(s.name)}</h2><span class="count">${items.length}</span></div><div class="grid">${items.map(card).join('')}</div></section>`}).join('');
+ document.getElementById('list').innerHTML=out||`<p class="empty">${list.length?'Nothing matches that search.':'No interactives yet.'}</p>`;
+}
+drawChips();draw();
+})();
+</script>
+</body>
+</html>
